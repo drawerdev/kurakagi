@@ -12,6 +12,10 @@ It is written in plain Java with the standard Android View toolkit, so it runs o
 - Encrypted backup of all accounts to one file (always password-protected).
 - English and Japanese.
 
+<img src="fastlane/metadata/android/en-US/images/phoneScreenshots/1.png" width="180" alt="Screenshot 1"> <img src="fastlane/metadata/android/en-US/images/phoneScreenshots/2.png" width="180" alt="Screenshot 2"> <img src="fastlane/metadata/android/en-US/images/phoneScreenshots/3.png" width="180" alt="Screenshot 3"> <img src="fastlane/metadata/android/en-US/images/phoneScreenshots/4.png" width="180" alt="Screenshot 4">
+
+Screenshots: Sony Xperia acro HD (SO-03D), Android 4.0.4. The accounts are made up.
+
 ## Download
 
 Get it from <https://drawerdev.github.io/> or this repository's Releases.
@@ -141,6 +145,10 @@ Java と Android の標準の部品（View）だけで書いているので、�
 - QR コードの読み取りか、シークレットの手入力でアカウントを足せます。登録したアカウントのシークレットや QR コードを出して、別の端末へ写せます。
 - 全部のアカウントを 1 つのファイルに暗号化して書き出せます（必ずパスワードで守ります）。
 - 英語と日本語。
+
+<img src="fastlane/metadata/android/en-US/images/phoneScreenshots/1.png" width="180" alt="Screenshot 1"> <img src="fastlane/metadata/android/en-US/images/phoneScreenshots/2.png" width="180" alt="Screenshot 2"> <img src="fastlane/metadata/android/en-US/images/phoneScreenshots/3.png" width="180" alt="Screenshot 3"> <img src="fastlane/metadata/android/en-US/images/phoneScreenshots/4.png" width="180" alt="Screenshot 4">
+
+画面: Sony Xperia acro HD（SO-03D）、Android 4.0.4。アカウントは作り物です。
 
 ## 入手
 
