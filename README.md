@@ -1,6 +1,40 @@
-# Kurakagi
+<p align="center">
+  <img src="fastlane/metadata/android/en-US/images/icon.png" width="96" alt="">
+</p>
 
-Apps for old Android phones.
+<h1 align="center">Kurakagi (蔵鍵)</h1>
+
+<p align="center">
+  An offline two-factor authenticator (TOTP) for old Android phones.<br>
+  古い Android のための、通信しない 2 段階認証（TOTP）。
+</p>
+
+<p align="center">
+  <strong>Free · No ads · No network access · Android 2.1+ · 0.5 MB · GPL-3.0-or-later</strong>
+</p>
+
+<p align="center">
+  <a href="https://github.com/drawerdev/kurakagi/releases/latest"><strong>Download APK</strong></a>
+  &nbsp;·&nbsp;
+  <a href="https://drawerdev.github.io/#kurakagi"><strong>Website</strong></a>
+  &nbsp;·&nbsp;
+  <a href="#日本語"><strong>日本語</strong></a>
+</p>
+
+<p align="center">
+  <img src="fastlane/metadata/android/en-US/images/phoneScreenshots/1.png" width="23%" alt="Code list">
+  <img src="fastlane/metadata/android/en-US/images/phoneScreenshots/2.png" width="23%" alt="Three-slot codes">
+  <img src="fastlane/metadata/android/en-US/images/phoneScreenshots/3.png" width="23%" alt="Add account manually">
+  <img src="fastlane/metadata/android/en-US/images/phoneScreenshots/4.png" width="23%" alt="Settings and time sync">
+</p>
+
+<p align="center">
+  <sub>Screenshots: Sony Xperia acro HD (SO-03D), Android 4.0.4. The accounts are made up.</sub>
+</p>
+
+---
+
+## English
 
 Kurakagi is an offline two-factor authentication (TOTP) app that runs from Android 2.1 up.
 It turns an old phone into a dedicated, offline device for your one-time codes.
@@ -12,11 +46,7 @@ It is written in plain Java with the standard Android View toolkit, so it runs o
 - Encrypted backup of all accounts to one file (always password-protected).
 - English and Japanese.
 
-<img src="fastlane/metadata/android/en-US/images/phoneScreenshots/1.png" width="180" alt="Screenshot 1"> <img src="fastlane/metadata/android/en-US/images/phoneScreenshots/2.png" width="180" alt="Screenshot 2"> <img src="fastlane/metadata/android/en-US/images/phoneScreenshots/3.png" width="180" alt="Screenshot 3"> <img src="fastlane/metadata/android/en-US/images/phoneScreenshots/4.png" width="180" alt="Screenshot 4">
-
-Screenshots: Sony Xperia acro HD (SO-03D), Android 4.0.4. The accounts are made up.
-
-## Download
+### Download
 
 Get it from <https://drawerdev.github.io/> or this repository's Releases.
 Each release lists the APK's SHA-256 and the signing certificate's SHA-256 fingerprint.
@@ -24,14 +54,14 @@ Copies from anywhere else may be fake.
 
 On Android 2.x–4.x, download the APK on a PC or another phone, then copy it to the device.
 
-## Designed for
+### Designed for
 
 | | |
 |---|---|
 | minSdk | 7 (Android 2.1) |
 | targetSdk | 34 (Android 14) |
 
-## Permissions
+### Permissions
 
 | Permission | Why |
 |---|---|
@@ -39,7 +69,7 @@ On Android 2.x–4.x, download the APK on a PC or another phone, then copy it to
 | `android.permission.VIBRATE` | A short vibration when a QR code is read. |
 | `android.permission.READ_EXTERNAL_STORAGE`, `WRITE_EXTERNAL_STORAGE` | Android 4.3 and older only (`maxSdkVersion` 18): reading and writing encrypted backups in the `Kurakagi` folder on the SD card. Android 4.4 and later use the system file picker and do not ask for this. |
 
-## Security: what Kurakagi protects and what it cannot
+### Security: what Kurakagi protects and what it cannot
 
 | What | How | What it cannot protect against |
 |---|---|---|
@@ -50,14 +80,14 @@ On Android 2.x–4.x, download the APK on a PC or another phone, then copy it to
 
 Old phones no longer get security updates. Kurakagi is meant to be used as a dedicated key device that stays off the network.
 
-## Backups
+### Backups
 
 - Backups are always encrypted with your password (at least 8 characters). There is no plain-text export.
 - Android 4.4 and later: you choose where to save with the system file picker. Android 4.3 and older: the file goes to the `Kurakagi` folder on the SD card.
 - Kurakagi can still read 1.0.0 backups (encrypted format v1) and plain JSON from early test versions. After reading a plain file, it asks you to delete it.
 - Backups made with a different PBKDF2 iteration count can still be read, because the count is stored in the file.
 
-## Tested by the author
+### Tested by the author
 
 | Device | Android | How | What was checked | Date |
 |---|---|---|---|---|
@@ -69,7 +99,7 @@ Old phones no longer get security updates. Kurakagi is meant to be used as a ded
 
 Not checked on a real phone yet: anything on Android 2.x, including how long encryption takes and scanning QR codes with the camera. Android 3.x has not been checked at all.
 
-## Reports from users
+### Reports from users
 
 | Device | Android | Result | Report | Date |
 |---|---|---|---|---|
@@ -77,7 +107,7 @@ Not checked on a real phone yet: anything on Android 2.x, including how long enc
 
 Does it work on your phone? Tell us with the "Device report" issue form, or the form at <https://drawerdev.github.io/>.
 
-## Build
+### Build
 
 Requirements: JDK 21 and the Android SDK (set `sdk.dir` in `local.properties`
 or the `ANDROID_HOME` environment variable).
@@ -106,35 +136,35 @@ KURAKAGI_KEY_PASSWORD=...
 
 Without them, `./gradlew assembleRelease` writes an unsigned `app-release-unsigned.apk`. Signed releases use v1 (JAR), v2 and v3 signatures.
 
-## Report a problem
+### Report a problem
 
 Press "Copy error report" in Settings → About (it copies only the app version, the Android version and the device model), then open an issue at
 <https://github.com/drawerdev/kurakagi/issues>.
 Never paste a secret, a QR code or an account name into an issue.
 
-## License
+### License
 
 GPL-3.0-or-later. See [LICENSE](LICENSE) and [NOTICE](NOTICE).
 
 Kurakagi uses ZXing core 2.3.0 (Apache-2.0) for reading and drawing QR codes.
 
-## Other apps by drawerdev
+AI is used in development.
 
-- Mataoto — a music player and home screen (Android 5.0 and later)
-- Mataoto Lite — a lighter version of Mataoto (Android 2.1 and later)
-- HauntChat — an AI chat app that works on old phones too (Android 2.3 and later)
+### Other apps by drawerdev
+
+- [Mataoto](https://github.com/drawerdev/mataoto) — Turn an old Android phone into a music player worth looking at. (Android 5.0+)
+- [Mataoto Lite](https://github.com/drawerdev/mataotolite) — A light music player and home screen for old Android phones. (Android 2.1–14)
+- [HauntChat](https://github.com/drawerdev/hauntchat) — AI chat for old Android phones. Bring your own key. (Android 2.3+)
 
 See <https://drawerdev.github.io/> for the full list.
 
-## Support
+### Support
 
 If you like the app, you can support drawerdev on OFUSE or GitHub Sponsors. The links are on <https://drawerdev.github.io/>.
 
 ---
 
-# Kurakagi（蔵鍵、日本語）
-
-古い Android のためのアプリを作っています。
+## 日本語
 
 Kurakagi は、Android 2.1 から動く、オフラインの 2 段階認証（TOTP）アプリです。
 古いスマホを、ワンタイムのコード専用の、ネットにつながない端末として使えるようにします。
@@ -146,11 +176,7 @@ Java と Android の標準の部品（View）だけで書いているので、�
 - 全部のアカウントを 1 つのファイルに暗号化して書き出せます（必ずパスワードで守ります）。
 - 英語と日本語。
 
-<img src="fastlane/metadata/android/en-US/images/phoneScreenshots/1.png" width="180" alt="Screenshot 1"> <img src="fastlane/metadata/android/en-US/images/phoneScreenshots/2.png" width="180" alt="Screenshot 2"> <img src="fastlane/metadata/android/en-US/images/phoneScreenshots/3.png" width="180" alt="Screenshot 3"> <img src="fastlane/metadata/android/en-US/images/phoneScreenshots/4.png" width="180" alt="Screenshot 4">
-
-画面: Sony Xperia acro HD（SO-03D）、Android 4.0.4。アカウントは作り物です。
-
-## 入手
+### 入手
 
 <https://drawerdev.github.io/> か、このリポジトリの Releases から入れてください。
 各リリースに、APK の SHA-256 と、署名の証明書の指紋（SHA-256）を載せています。
@@ -158,14 +184,14 @@ Java と Android の標準の部品（View）だけで書いているので、�
 
 Android 2.x〜4.x では、PC や別のスマホで APK を保存してから、端末へ送ってください。
 
-## 設計の対象
+### 設計の対象
 
 | | |
 |---|---|
 | minSdk | 7（Android 2.1） |
 | targetSdk | 34（Android 14） |
 
-## 権限
+### 権限
 
 | 権限 | 使う理由 |
 |---|---|
@@ -173,7 +199,7 @@ Android 2.x〜4.x では、PC や別のスマホで APK を保存してから、
 | `android.permission.VIBRATE` | QR コードを読めたときに、短く震わせるため。 |
 | `android.permission.READ_EXTERNAL_STORAGE`・`WRITE_EXTERNAL_STORAGE` | Android 4.3 以前だけ（`maxSdkVersion` 18）。SD カードの `Kurakagi` フォルダに、暗号化したバックアップを読み書きするため。4.4 以降はシステムのファイル選択画面を使うので、この権限は求めません。 |
 
-## セキュリティの考え方（できること・できないこと）
+### セキュリティの考え方（できること・できないこと）
 
 | 対象 | 守り方 | 守れないこと |
 |---|---|---|
@@ -184,14 +210,14 @@ Android 2.x〜4.x では、PC や別のスマホで APK を保存してから、
 
 古い端末の OS には、もうセキュリティ更新が来ません。Kurakagi は「ネットにつながない、専用の鍵の端末」として使う前提で作っています。
 
-## バックアップ
+### バックアップ
 
 - バックアップは必ずパスワード（8 文字以上）で暗号化します。平文での書き出しはありません。
 - Android 4.4 以降は、システムのファイル選択画面で保存先を選びます。4.3 以前は SD カードの `Kurakagi` フォルダに保存します。
 - 1.0.0 の暗号化バックアップ（形式 v1）と、初期の試験版の平文の JSON も読み込めます。平文のファイルを読み込んだときは、削除を促します。
 - PBKDF2 の回数はファイルに記録するので、回数の違うバックアップも読めます。
 
-## 作者が確かめた範囲
+### 作者が確かめた範囲
 
 | 機種 | Android | 確かめ方 | 何を確かめたか | 日付 |
 |---|---|---|---|---|
@@ -203,7 +229,7 @@ Android 2.x〜4.x では、PC や別のスマホで APK を保存してから、
 
 実機ではまだ確かめていないもの: Android 2.x のすべて（暗号化にかかる時間、カメラでの QR の読み取りを含む）。Android 3.x は、まったく確かめていません。
 
-## 利用者の報告
+### 利用者の報告
 
 | 機種 | Android | 結果 | 報告 | 日付 |
 |---|---|---|---|---|
@@ -211,7 +237,7 @@ Android 2.x〜4.x では、PC や別のスマホで APK を保存してから、
 
 お使いの端末で動きましたか？ Issue の「動作の報告」か、<https://drawerdev.github.io/> のフォームで知らせてください。
 
-## ビルド
+### ビルド
 
 必要なもの: JDK 21 と Android SDK（`local.properties` の `sdk.dir` か、環境変数 `ANDROID_HOME` で場所を指定）。
 
@@ -238,26 +264,28 @@ KURAKAGI_KEY_PASSWORD=...
 
 無いときは、`./gradlew assembleRelease` は署名していない `app-release-unsigned.apk` を作ります。署名は v1（JAR）・v2・v3 です。
 
-## 問題の報告
+### 問題の報告
 
 設定 → 情報 の「エラー報告をコピー」を押してから（アプリの版・Android の版・機種名だけをコピーします）、
 <https://github.com/drawerdev/kurakagi/issues> に書いてください。
 シークレット・QR コード・アカウントの名前は、issue に貼らないでください。
 
-## ライセンス
+### ライセンス
 
 GPL-3.0-or-later。[LICENSE](LICENSE) と [NOTICE](NOTICE) を見てください。
 
 QR コードの読み書きに ZXing core 2.3.0（Apache-2.0）を使っています。
 
-## drawerdev のほかのアプリ
+開発に AI を使っています。
 
-- Mataoto — 音楽プレイヤー兼ホーム（Android 5.0 以上）
-- Mataoto Lite — Mataoto の軽量版（Android 2.1 以上）
-- HauntChat — 古い端末でも使える AI チャット（Android 2.3 以上）
+### drawerdev のほかのアプリ
+
+- [Mataoto](https://github.com/drawerdev/mataoto) — 古い Android を、眺めて楽しい音楽専用機に。（Android 5.0+）
+- [Mataoto Lite](https://github.com/drawerdev/mataotolite) — 古い Android のための、ホーム画面にもなる軽い音楽プレイヤー。（Android 2.1–14）
+- [HauntChat](https://github.com/drawerdev/hauntchat) — 古い Android で使える AI チャット。キーは自分で用意します。（Android 2.3+）
 
 一覧は <https://drawerdev.github.io/> にあります。
 
-## 応援
+### 応援
 
 気に入ったら、OFUSE や GitHub Sponsors で drawerdev を応援できます。案内は <https://drawerdev.github.io/> にあります。
