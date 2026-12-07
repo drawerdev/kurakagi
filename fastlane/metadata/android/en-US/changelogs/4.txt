@@ -1,0 +1,3 @@
+1.1.1
+- The text shown when there are no accounts no longer leaves a short piece alone on its own line on narrow screens.
+- Checked by the author on a real Android 2.3.4 phone (Sony Ericsson SO-01C).
