@@ -91,13 +91,14 @@ Old phones no longer get security updates. Kurakagi is meant to be used as a ded
 
 | Device | Android | How | What was checked | Date |
 |---|---|---|---|---|
+| Sony Ericsson Xperia arc (SO-01C) | 2.3.4 | real phone | Adding by QR (camera) and by hand, codes match, copying a code, settings, showing the QR and the secret, deleting | 2026-12 |
 | Sony Xperia acro HD (SO-03D) | 4.0.4 | real phone | Everything: adding by QR and by hand, codes, showing the QR and the secret, encrypted backup and restore. Encrypting takes about 3–4 seconds. | 2026-11 |
 | Vodafone VFD 200 | 5.1 | real phone | Scanning a QR code, the About screen | 2026-11 |
 | Sony Xperia Z5 Compact (SO-02H) | 7.0 | real phone | Launch, scanning a QR code | 2026-11 |
 | Sony Xperia X Compact (SO-02J) | 8.0 | real phone | Launch | 2026-11 |
 | Emulator | 2.3.7 | emulator | Launch, adding by hand, codes, showing the QR, encrypted backup to the SD card and restore, a wrong password is refused, the scan screen opens | 2026-11 |
 
-Not checked on a real phone yet: anything on Android 2.x, including how long encryption takes and scanning QR codes with the camera. Android 3.x has not been checked at all.
+Not checked on a real phone yet: encrypted backup and restore on Android 2.x, including how long encryption takes. Android 3.x has not been checked at all.
 
 ### Reports from users
 
@@ -221,13 +222,14 @@ Android 2.x〜4.x では、PC や別のスマホで APK を保存してから、
 
 | 機種 | Android | 確かめ方 | 何を確かめたか | 日付 |
 |---|---|---|---|---|
+| Sony Ericsson Xperia arc（SO-01C） | 2.3.4 | 実機 | QR（カメラ）と手入力での登録、コードが合うこと、コードのコピー、設定、QR とシークレットの表示、削除 | 2026-12 |
 | Sony Xperia acro HD（SO-03D） | 4.0.4 | 実機 | 一通り: QR と手入力での登録、コード、QR とシークレットの表示、暗号化バックアップの書き出しと読み込み。暗号化は 3〜4 秒ほど | 2026-11 |
 | Vodafone VFD 200 | 5.1 | 実機 | QR の読み取り、「情報」の画面 | 2026-11 |
 | Sony Xperia Z5 Compact（SO-02H） | 7.0 | 実機 | 起動、QR の読み取り | 2026-11 |
 | Sony Xperia X Compact（SO-02J） | 8.0 | 実機 | 起動 | 2026-11 |
 | エミュレーター | 2.3.7 | エミュレーター | 起動、手入力での登録、コード、QR の表示、SD カードへの暗号化バックアップと読み込み、違うパスワードを断ること、読み取りの画面が開くこと | 2026-11 |
 
-実機ではまだ確かめていないもの: Android 2.x のすべて（暗号化にかかる時間、カメラでの QR の読み取りを含む）。Android 3.x は、まったく確かめていません。
+実機ではまだ確かめていないもの: Android 2.x での暗号化バックアップの書き出しと読み込み（暗号化にかかる時間を含む）。Android 3.x は、まったく確かめていません。
 
 ### 利用者の報告
 
