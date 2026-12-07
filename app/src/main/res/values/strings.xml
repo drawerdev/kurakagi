@@ -15,7 +15,7 @@
 
     <!-- Main Screen -->
     <string name="empty_accounts_title">No accounts yet</string>
-    <string name="empty_accounts_desc">Scan a QR code or enter a secret key\nmanually using the buttons below.</string>
+    <string name="empty_accounts_desc">Scan a QR code or enter a secret key manually using the buttons below.</string>
     <string name="btn_scan_qr">Scan QR</string>
     <string name="btn_manual_add">Manual Entry</string>
     <string name="btn_settings">Settings</string>

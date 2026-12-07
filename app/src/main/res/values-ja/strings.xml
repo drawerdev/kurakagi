@@ -15,7 +15,7 @@
 
     <!-- メイン画面 -->
     <string name="empty_accounts_title">登録アカウントがありません</string>
-    <string name="empty_accounts_desc">下のボタンからQRコードをスキャンするか、\nシークレットを手動で入力して登録してください。</string>
+    <string name="empty_accounts_desc">下のボタンからQRコードをスキャンするか、シークレットを手動で入力して登録してください。</string>
     <string name="btn_scan_qr">QRスキャン追加</string>
     <string name="btn_manual_add">手動で追加</string>
     <string name="btn_settings">設定</string>
