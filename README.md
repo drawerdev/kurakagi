@@ -143,6 +143,8 @@ Press "Copy error report" in Settings → About (it copies only the app version,
 <https://github.com/drawerdev/kurakagi/issues>.
 Never paste a secret, a QR code or an account name into an issue.
 
+Found a security problem? Please do not open a public issue. See [SECURITY.md](.github/SECURITY.md).
+
 ### License
 
 GPL-3.0-or-later. See [LICENSE](LICENSE) and [NOTICE](NOTICE).
@@ -161,7 +163,7 @@ See <https://drawerdev.github.io/> for the full list.
 
 ### Support
 
-If you like the app, you can support drawerdev on OFUSE or GitHub Sponsors. The links are on <https://drawerdev.github.io/>.
+If you like the app, you can support drawerdev on [OFUSE](https://ofuse.me/drawerdev) (optional, changes nothing in the app).
 
 ---
 
@@ -272,6 +274,8 @@ KURAKAGI_KEY_PASSWORD=...
 <https://github.com/drawerdev/kurakagi/issues> に書いてください。
 シークレット・QR コード・アカウントの名前は、issue に貼らないでください。
 
+セキュリティの問題は、公開の issue に書かず、[SECURITY.md](.github/SECURITY.md) の方法で知らせてください。
+
 ### ライセンス
 
 GPL-3.0-or-later。[LICENSE](LICENSE) と [NOTICE](NOTICE) を見てください。
@@ -290,4 +294,4 @@ QR コードの読み書きに ZXing core 2.3.0（Apache-2.0）を使ってい�
 
 ### 応援
 
-気に入ったら、OFUSE や GitHub Sponsors で drawerdev を応援できます。案内は <https://drawerdev.github.io/> にあります。
+気に入ったら、[OFUSE](https://ofuse.me/drawerdev) で drawerdev を応援できます（任意。アプリの機能は変わりません）。
