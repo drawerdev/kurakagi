@@ -21,7 +21,7 @@ Only the latest release gets fixes.
 
 ## Known limits
 
-Account secrets on the phone are not encrypted. See "Security: what Kurakagi protects and what it cannot" in the [README](../README.md).
+Account secrets on the phone are not encrypted. See "Security: what Kurakagi protects and what it cannot" in the [README](https://github.com/drawerdev/kurakagi#security-what-kurakagi-protects-and-what-it-cannot).
 
 ---
 
@@ -48,4 +48,4 @@ GitHub のアカウントが無い方は、<https://drawerdev.github.io/r/> の�
 
 ## 分かっている制限
 
-端末の中のシークレットは暗号化していません。[README](../README.md) の「セキュリティの考え方」を見てください。
+端末の中のシークレットは暗号化していません。[README](https://github.com/drawerdev/kurakagi#セキュリティの考え方できることできないこと) の「セキュリティの考え方」を見てください。

@@ -96,6 +96,7 @@ Old phones no longer get security updates. Kurakagi is meant to be used as a ded
 | Vodafone VFD 200 | 5.1 | real phone | Scanning a QR code, the About screen | 2026-11 |
 | Sony Xperia Z5 Compact (SO-02H) | 7.0 | real phone | Launch, scanning a QR code | 2026-11 |
 | Sony Xperia X Compact (SO-02J) | 8.0 | real phone | Launch | 2026-11 |
+| Sony Xperia XZ2 Premium (SOV38) | 10 | real phone | Installing, and that the app process starts. The screens were not checked. | 2026-11 |
 | Emulator | 2.3.7 | emulator | Launch, adding by hand, codes, showing the QR, encrypted backup to the SD card and restore, a wrong password is refused, the scan screen opens | 2026-11 |
 
 Not checked on a real phone yet: encrypted backup and restore on Android 2.x, including how long encryption takes. Android 3.x has not been checked at all.
@@ -229,6 +230,7 @@ Android 2.x〜4.x では、PC や別のスマホで APK を保存してから、
 | Vodafone VFD 200 | 5.1 | 実機 | QR の読み取り、「情報」の画面 | 2026-11 |
 | Sony Xperia Z5 Compact（SO-02H） | 7.0 | 実機 | 起動、QR の読み取り | 2026-11 |
 | Sony Xperia X Compact（SO-02J） | 8.0 | 実機 | 起動 | 2026-11 |
+| Sony Xperia XZ2 Premium（SOV38） | 10 | 実機 | インストールと、アプリのプロセスが起動すること。画面は確かめていない | 2026-11 |
 | エミュレーター | 2.3.7 | エミュレーター | 起動、手入力での登録、コード、QR の表示、SD カードへの暗号化バックアップと読み込み、違うパスワードを断ること、読み取りの画面が開くこと | 2026-11 |
 
 実機ではまだ確かめていないもの: Android 2.x での暗号化バックアップの書き出しと読み込み（暗号化にかかる時間を含む）。Android 3.x は、まったく確かめていません。
