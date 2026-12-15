@@ -186,4 +186,10 @@
     <string name="about_license_heading">License</string>
     <string name="about_license_text">GPL-3.0-or-later. The source code is on GitHub: github.com/drawerdev/kurakagi</string>
     <string name="about_license_parts">Uses ZXing core 2.3.0 (Apache-2.0) for QR codes.</string>
+    <string name="storage_damaged_title">Saved accounts were damaged</string>
+    <string name="storage_restored_msg">Your accounts were restored from the app\'s own copy. Please check the list, then make a backup in Settings.</string>
+    <string name="storage_partial_msg">Some accounts could not be read. The others are shown. If you have a backup file, restore it in Settings.</string>
+    <string name="storage_unreadable_kept_msg">The saved accounts could not be read. If you have a backup file, restore it in Settings. The damaged data was kept on this phone.</string>
+    <string name="storage_unreadable_msg">The saved accounts could not be read. If you have a backup file, restore it in Settings.</string>
+    <string name="error_save_failed">Could not save. Nothing was changed. Check the free space on the phone and try again.</string>
 </resources>

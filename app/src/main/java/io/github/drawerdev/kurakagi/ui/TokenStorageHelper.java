@@ -4,9 +4,10 @@ import android.content.Context;
 import android.content.SharedPreferences;
 import android.os.Environment;
 
+import io.github.drawerdev.kurakagi.R;
 import io.github.drawerdev.kurakagi.storage.Account;
+import io.github.drawerdev.kurakagi.storage.AccountStore;
 import io.github.drawerdev.kurakagi.storage.TokenStorage;
-import org.json.JSONException;
 
 import java.io.ByteArrayOutputStream;
 import java.io.File;
@@ -30,54 +31,113 @@ public final class TokenStorageHelper {
     private TokenStorageHelper() {
     }
 
-    public static synchronized List<Account> loadAccounts(Context context) {
-        if (context == null) return new ArrayList<Account>();
-        SharedPreferences prefs = context.getApplicationContext().getSharedPreferences(PREF_NAME, Context.MODE_PRIVATE);
-        String json = prefs.getString(KEY_ACCOUNTS_JSON, "[]");
-        try {
-            return TokenStorage.importFromJson(json);
-        } catch (JSONException e) {
-            return new ArrayList<Account>();
+    /** The Android side of AccountStore: SharedPreferences and the app's own files folder. */
+    private static final class AndroidBackend extends AccountStore.FileBackend {
+        private final SharedPreferences prefs;
+        private final File primaryFile;
+
+        AndroidBackend(Context appContext) {
+            super(appContext.getFilesDir());
+            prefs = appContext.getSharedPreferences(PREF_NAME, Context.MODE_PRIVATE);
+            primaryFile = new File(new File(appContext.getApplicationInfo().dataDir, "shared_prefs"),
+                    PREF_NAME + ".xml");
         }
-    }
 
-    public static synchronized void saveAccounts(Context context, List<Account> accounts) {
-        if (context == null) return;
-        SharedPreferences prefs = context.getApplicationContext().getSharedPreferences(PREF_NAME, Context.MODE_PRIVATE);
-        try {
-            String json = TokenStorage.exportToJson(accounts);
-            prefs.edit().putString(KEY_ACCOUNTS_JSON, json).commit();
-        } catch (JSONException ignored) {
-        }
-    }
-
-    public static synchronized void addAccount(Context context, Account account) {
-        if (context == null || account == null) return;
-        List<Account> accounts = loadAccounts(context);
-        accounts.add(account);
-        saveAccounts(context, accounts);
-    }
-
-    public static synchronized boolean deleteAccount(Context context, String accountId) {
-        if (context == null || accountId == null || accountId.length() == 0) return false;
-        List<Account> accounts = loadAccounts(context);
-        boolean removed = false;
-        for (int i = 0; i < accounts.size(); i++) {
-            if (accountId.equals(accounts.get(i).getId())) {
-                accounts.remove(i);
-                removed = true;
-                break;
+        public String readPrimary() {
+            try {
+                return prefs.getString(KEY_ACCOUNTS_JSON, null);
+            } catch (ClassCastException e) {
+                return null;
             }
         }
-        if (removed) {
-            saveAccounts(context, accounts);
+
+        public boolean writePrimary(String json) {
+            SharedPreferences.Editor editor = prefs.edit();
+            if (json == null) {
+                editor.remove(KEY_ACCOUNTS_JSON);
+            } else {
+                editor.putString(KEY_ACCOUNTS_JSON, json);
+            }
+            return editor.commit();
         }
-        return removed;
+
+        /** Call after readPrimary(): Android restores the file from its .bak while loading. */
+        public boolean primaryFileExists() {
+            return primaryFile.exists();
+        }
+
+        public byte[] readPrimaryFile() throws IOException {
+            return readFile(primaryFile);
+        }
+    }
+
+    // The notice about damaged data is remembered here, so that it is not lost when the data
+    // is read first by another screen (the restore itself only happens once).
+    private static AccountStore.Snapshot pendingNotice;
+    private static boolean noticeShown;
+
+    private static AccountStore storeFor(Context context) {
+        return new AccountStore(new AndroidBackend(context.getApplicationContext()));
+    }
+
+    private static void remember(AccountStore.Snapshot s) {
+        if (s != null && s.notice != AccountStore.Notice.NONE && !noticeShown) {
+            pendingNotice = s;
+        }
+    }
+
+    /** The notice to show for this run of the app, once. Null if there is none (or it was shown). */
+    public static synchronized AccountStore.Snapshot takeNotice() {
+        AccountStore.Snapshot s = pendingNotice;
+        pendingNotice = null;
+        if (s != null) {
+            noticeShown = true;
+        }
+        return s;
+    }
+
+    public static synchronized AccountStore.Snapshot load(Context context) {
+        if (context == null) {
+            return new AccountStore.Snapshot(new ArrayList<Account>(), AccountStore.Notice.NONE, false, false);
+        }
+        AccountStore.Snapshot s = storeFor(context).load();
+        remember(s);
+        return s;
+    }
+
+    public static synchronized List<Account> loadAccounts(Context context) {
+        return load(context).accounts;
+    }
+
+    public static synchronized boolean saveAccounts(Context context, List<Account> accounts) {
+        if (context == null) return false;
+        AccountStore store = storeFor(context);
+        boolean ok = store.save(accounts);
+        remember(store.lastSnapshot());
+        return ok;
+    }
+
+    public static synchronized boolean addAccount(Context context, Account account) {
+        if (context == null || account == null) return false;
+        AccountStore store = storeFor(context);
+        boolean ok = store.add(account);
+        remember(store.lastSnapshot());
+        return ok;
+    }
+
+    public static synchronized AccountStore.DeleteResult deleteAccount(Context context, String accountId) {
+        if (context == null || accountId == null || accountId.length() == 0) {
+            return AccountStore.DeleteResult.NOT_FOUND;
+        }
+        AccountStore store = storeFor(context);
+        AccountStore.DeleteResult r = store.delete(accountId);
+        remember(store.lastSnapshot());
+        return r;
     }
 
     public static synchronized Account findAccountById(Context context, String accountId) {
         if (context == null || accountId == null || accountId.length() == 0) return null;
-        List<Account> accounts = loadAccounts(context);
+        List<Account> accounts = load(context).accounts;
         for (int i = 0; i < accounts.size(); i++) {
             Account acc = accounts.get(i);
             if (accountId.equals(acc.getId())) {
@@ -113,7 +173,12 @@ public final class TokenStorageHelper {
         if (masterPassword == null || masterPassword.length == 0) {
             throw new IllegalArgumentException("A password is required for backups");
         }
-        return TokenStorage.exportEncrypted(loadAccounts(context), masterPassword);
+        AccountStore.Snapshot snapshot = load(context);
+        if (snapshot.notice == AccountStore.Notice.UNREADABLE) {
+            // Nothing could be read: a backup now would be an empty one and look like a success.
+            throw new IOException(context.getString(R.string.storage_unreadable_msg));
+        }
+        return TokenStorage.exportEncrypted(snapshot.accounts, masterPassword);
     }
 
     /** Android 4.3 and older: writes the (already encrypted) backup into /sdcard/Kurakagi/. */
@@ -190,7 +255,9 @@ public final class TokenStorageHelper {
                     current.add(imp);
                 }
             }
-            saveAccounts(context, current);
+            if (!saveAccounts(context, current)) {
+                throw new IOException(context.getString(R.string.error_save_failed));
+            }
             return imported.size();
         }
         return 0;

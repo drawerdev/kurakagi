@@ -234,7 +234,11 @@ public class ManualAddActivity extends Activity {
         account.setPeriodSeconds(period);
         account.setAlgorithm(algo);
 
-        TokenStorageHelper.addAccount(this, account);
+        if (!TokenStorageHelper.addAccount(this, account)) {
+            // Keep the screen open so that what was typed is not lost.
+            Toast.makeText(this, R.string.error_save_failed, Toast.LENGTH_LONG).show();
+            return;
+        }
         Toast.makeText(this, getString(R.string.toast_account_added_format, name), Toast.LENGTH_SHORT).show();
         finish();
     }

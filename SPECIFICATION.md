@@ -39,6 +39,7 @@
 | `qr` | `QrMatrix` | QR モジュールの2次元ビット配列保持および Android 用ピクセル配列変換 |
 | `qr` | `QrYuvDecoder` | ZXing `QRCodeReader` + `PlanarYUVLuminanceSource` による高速 QR デコーダー |
 | `storage` | `Account` | アカウントエンティティ（ID, Label, Issuer, Secret, Algorithm, Digits, Period） |
+| `storage` | `AccountStore` | 保存したアカウントの読み書きの判断（Android に依存しない Java）。正本・控え・壊れた物を扱い、読める物を 1 件ずつ救い、保存に失敗したら失敗を返す（§3.3） |
 | `storage` | `TokenStorage` | JSON シリアライズ／デシリアライズ、形式 v2 の暗号化バックアップの作成と読み込み、古い形式 v1 の読み込み |
 | `ui` | `MainActivity` | メイン画面（トークン一覧、全体カウントダウンプログレス） |
 | `ui` | `ScanActivity` | QR スキャン画面（縦画面カメラ制御、照準 HUD、オートフォーカス、エラーデバウンス） |
@@ -46,7 +47,7 @@
 | `ui` | `TokenDetailActivity` | トークン詳細画面（シークレット確認／コピー、QR コード再生成表示、削除） |
 | `ui` | `SettingsActivity` | 設定画面（手動オフセット設定、暗号化バックアップの書き出し／読み込み、テーマ・言語、一番下に「情報」） |
 | `ui` | `TokenAdapter` | トークンカード用リストアダプター（タップコピー、展開式3連コード切替、プログレス更新） |
-| `ui` | `TokenStorageHelper` | `SharedPreferences`（`MODE_PRIVATE`）への JSON の保存。**暗号化はしない** |
+| `ui` | `TokenStorageHelper` | `AccountStore` の Android 側（`SharedPreferences` とアプリ専用のファイルの置き場）。壊れたデータの知らせを 1 回だけ渡す。**暗号化はしない** |
 | `ui` | `ViewFinderView` | カスタム照準枠ビュー（角丸コーナー、レーザーライン、半透明マスク描画） |
 | `ui` | `PermissionHelper` | リフレクションによる API 23+ ランタイム権限要求と API 7 互換維持ヘルパー |
 | `ui` | `ClipboardCompat` | コピーの版ごとの分岐 |
@@ -81,6 +82,10 @@
 
 ### 3.3 データ永続化とバックアップ暗号化 (`TokenStorage`)
 - **端末の中の保存**: アカウントを UTF-8 の JSON 配列にして、アプリ専用の `SharedPreferences`（`kurakagi_tokens_pref`、`MODE_PRIVATE`）に置く。**暗号化はしない。** root 化した端末、ロックを解除した端末、端末を手にした人からは読める。`allowBackup="false"` で OS の自動バックアップには入れない。
+- **控え**: `getFilesDir()/accounts_copy.json`。正本と同じ中身（1 つ前の版ではない。消したアカウントが残らない）。正本を書いたあとに、一時ファイルへ書いて `sync` し、名前を変えて置き換える。暗号化はしない（正本と同じ専用の領域）。
+- **壊れた物**: 読めなかった中身をそのまま写した `getFilesDir()/accounts_damaged_<時刻>.bin`（正本の XML 全体、無ければ JSON の文字列、読めない控え）。同じ中身は 2 つ作らない。自動では消さず、アプリのデータを消すまで残る。暗号化はしない。
+- **読むときの見分け**: 正本を「正常」「一部（JSON の配列だが読めない要素がある）」「不能（配列として読めない、またはキーが無いのにファイルがある）」に分ける。キーもファイルも無い（空の `<map />` だけの場合を含む）初回は正常・0 件。正本が正常なら控えを必要なら書き直すだけ。そうでないときは、先に壊れた物を残し、控えが正常なら控え＋正本で読めて控えに無い物（ID で照合）を返して正本を書き直し「控えから戻した」と知らせる。控えも正常でなければ読める物だけを返し、「一部が読めない」または「読めない」と知らせ、正本にも控えにも書かない。
+- **書く順番**: 読めない中身があるのに壊れた物を残せていなければ、保存を断る。次に正本を `commit()` し、失敗したらメモリの値を前に戻して失敗を返す（控えには触らない）。成功したら控えを書く（控えの失敗は全体の失敗にしない。次に読むときに書き直す）。
 - **バックアップの書き出し（形式 v2）**: 必ずパスワードで暗号化する。画面では 8 文字以上を求める。平文では書き出さない。
   - 並び: 識別子 `KURAKAGI__ENC2` ｜ 反復回数（4 バイト、ビッグエンディアン）｜ ソルト（16 バイト）｜ IV（16 バイト）｜ 暗号文 ｜ MAC（32 バイト）
   - 鍵の導出: Pure Java の PBKDF2-HMAC-SHA256。既定 60,000 回（読み込みで受け付けるのは 10,000〜5,000,000 回）。32 バイトの元の鍵から、HMAC-SHA256 で暗号化用と MAC 用の 2 つの鍵を分ける。
@@ -152,11 +157,12 @@
 - **生成物**: `app/build/outputs/apk/release/app-release.apk`（署名後 481,735 バイト（1.1.1））
 
 ### 6.2 自動テスト
-`gradlew test` が `HandWrittenTests`（`CoreTestRunner`・`ComprehensiveVerificationTest` を呼ぶ）・`AccountQrTest`・`OfficialQrTest` を走らせる。確かめる内容:
+`gradlew test` が `HandWrittenTests`（`CoreTestRunner`・`ComprehensiveVerificationTest` を呼ぶ）・`AccountQrTest`・`OfficialQrTest`・`AccountStoreTest` を走らせる。確かめる内容:
 - RFC 6238 公式テストベクター（6桁 / 8桁、2038年問題超え 64bit、ゼロパディング）
 - Base32 エッジケース（小文字、ハイフン・空白混在、パディング欠如、不正文字防御）
 - 30秒境界値（29.999s → 30.000s）および 3連コード・秒数オフセット検証
 - 多言語 JSON 入出力、形式 v2 の暗号化バックアップと改ざんの検出
+- 保存データの破損（`AccountStoreTest`）: 読み書きの偽物で、正本が壊れた・一部が読めない・保存に失敗した場合に、控えからの復元、壊れた物の保全、保存の失敗の通知を確かめる。控えと壊れた物のファイルは一時フォルダで確かめる
 - QR の生成（`QrEncoder` で作った QR を ZXing で読み戻す）と、プレビュー画像の切り出し・2 値化（`QrYuvDecoder`）。カメラの画像からの読み取りと回転の救済は、自動テストでは確かめていない
 
 ### 6.3 実機動作確認済み端末

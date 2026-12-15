@@ -73,7 +73,7 @@ On Android 2.x–4.x, download the APK on a PC or another phone, then copy it to
 
 | What | How | What it cannot protect against |
 |---|---|---|
-| Keys on the phone | Stored in the app's private storage (`MODE_PRIVATE`). Cloud auto-backup is off (`allowBackup="false"`). | **The keys are not encrypted.** Android 2.x–4.2 has no safe place to keep a key (Keystore). A rooted phone, an unlocked phone, or someone holding the phone can read them. |
+| Keys on the phone | Stored in the app's private storage (`MODE_PRIVATE`). Cloud auto-backup is off (`allowBackup="false"`). A copy of the list, and a copy of any data that could not be read, are kept in the same private storage, also not encrypted. | **The keys are not encrypted.** Android 2.x–4.2 has no safe place to keep a key (Keystore). A rooted phone, an unlocked phone, or someone holding the phone can read them. |
 | Backup file | Format v2: PBKDF2-HMAC-SHA256 (60,000 iterations by default; the count is stored in the file) → AES-256-CBC → HMAC-SHA256 to detect tampering (encrypt-then-MAC). The MAC is checked before decrypting. | A weak password can be guessed. The iteration count is chosen to take a few seconds on old phones, which is lower than current recommendations. |
 | Screens that show a secret | `FLAG_SECURE` blocks screenshots, screen recording and the recent-apps thumbnail. | Someone photographing the screen with another camera. |
 | Network | None. The app has no INTERNET permission. | If the phone's clock drifts, the codes drift too; fix it with the manual offset in Settings. |
@@ -207,7 +207,7 @@ Android 2.x〜4.x では、PC や別のスマホで APK を保存してから、
 
 | 対象 | 守り方 | 守れないこと |
 |---|---|---|
-| 端末の中の鍵 | アプリ専用の領域（`MODE_PRIVATE`）に保存。クラウドへの自動バックアップは無効（`allowBackup="false"`） | **暗号化はしていない。** Android 2.x〜4.2 には鍵を安全に預ける仕組み（Keystore）が無いため。root 化した端末、ロックを解除した端末、端末を手にした攻撃者からは読める |
+| 端末の中の鍵 | アプリ専用の領域（`MODE_PRIVATE`）に保存。クラウドへの自動バックアップは無効（`allowBackup="false"`）。一覧の控えと、読めなかったデータの写しも、同じ専用の領域に、暗号化せずに置く | **暗号化はしていない。** Android 2.x〜4.2 には鍵を安全に預ける仕組み（Keystore）が無いため。root 化した端末、ロックを解除した端末、端末を手にした攻撃者からは読める |
 | バックアップのファイル | 形式 v2: PBKDF2-HMAC-SHA256（既定 60,000 回、回数はファイルに記録）→ AES-256-CBC で暗号化 → HMAC-SHA256 で改ざんを検出（encrypt-then-MAC）。MAC を確かめてから復号する | パスワードが弱ければ総当たりされうる。回数は古い端末で数秒に収まるよう選んだ値で、最新の推奨値より少ない |
 | シークレットの画面 | `FLAG_SECURE` でスクリーンショット・録画・最近使ったアプリの縮図を禁止 | 別のカメラで画面を撮られることは防げない |
 | 通信 | 通信しない。INTERNET の権限なし | 端末の時計がずれるとコードもずれる。設定の手の補正で直す |

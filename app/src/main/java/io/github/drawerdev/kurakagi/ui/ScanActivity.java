@@ -566,6 +566,11 @@ public class ScanActivity extends Activity implements SurfaceHolder.Callback, Ca
         }
 
         // 登録確認ダイアログ
+        showRegisterDialog(account);
+    }
+
+    /** The confirm dialog. If saving fails it is shown again, so the same scan can be retried. */
+    private void showRegisterDialog(final Account account) {
         AlertDialog.Builder builder = new AlertDialog.Builder(this);
         builder.setTitle(R.string.scan_success);
         String msg = getString(R.string.scan_confirm_account_format, account.getLabel());
@@ -578,7 +583,11 @@ public class ScanActivity extends Activity implements SurfaceHolder.Callback, Ca
         builder.setPositiveButton(R.string.btn_register_account, new DialogInterface.OnClickListener() {
             @Override
             public void onClick(DialogInterface dialog, int which) {
-                TokenStorageHelper.addAccount(ScanActivity.this, account);
+                if (!TokenStorageHelper.addAccount(ScanActivity.this, account)) {
+                    Toast.makeText(ScanActivity.this, R.string.error_save_failed, Toast.LENGTH_LONG).show();
+                    showRegisterDialog(account);
+                    return;
+                }
                 Toast.makeText(ScanActivity.this,
                         getString(R.string.toast_account_registered_format, account.getLabel()),
                         Toast.LENGTH_SHORT).show();

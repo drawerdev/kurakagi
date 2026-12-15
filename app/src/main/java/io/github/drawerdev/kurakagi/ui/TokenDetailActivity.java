@@ -20,6 +20,7 @@ import io.github.drawerdev.kurakagi.core.OtpUriParser;
 import io.github.drawerdev.kurakagi.qr.QrEncoder;
 import io.github.drawerdev.kurakagi.qr.QrMatrix;
 import io.github.drawerdev.kurakagi.storage.Account;
+import io.github.drawerdev.kurakagi.storage.AccountStore;
 
 /**
  * トークン詳細・再バックアップ画面。
@@ -227,7 +228,17 @@ public class TokenDetailActivity extends Activity {
         builder.setPositiveButton(R.string.btn_confirm_delete, new DialogInterface.OnClickListener() {
             @Override
             public void onClick(DialogInterface dialog, int which) {
-                TokenStorageHelper.deleteAccount(TokenDetailActivity.this, currentAccount.getId());
+                AccountStore.DeleteResult result =
+                        TokenStorageHelper.deleteAccount(TokenDetailActivity.this, currentAccount.getId());
+                if (result == AccountStore.DeleteResult.SAVE_FAILED) {
+                    Toast.makeText(TokenDetailActivity.this, R.string.error_save_failed, Toast.LENGTH_LONG).show();
+                    return;
+                }
+                if (result == AccountStore.DeleteResult.NOT_FOUND) {
+                    Toast.makeText(TokenDetailActivity.this, R.string.toast_account_not_found, Toast.LENGTH_SHORT).show();
+                    finish();
+                    return;
+                }
                 Toast.makeText(TokenDetailActivity.this, getString(R.string.toast_account_deleted), Toast.LENGTH_SHORT).show();
                 finish();
             }

@@ -183,4 +183,10 @@
     <string name="about_license_heading">ライセンス</string>
     <string name="about_license_text">GPL-3.0-or-later。ソースは GitHub にあります: github.com/drawerdev/kurakagi</string>
     <string name="about_license_parts">QR コードに ZXing core 2.3.0（Apache-2.0）を使っています。</string>
+    <string name="storage_damaged_title">保存したアカウントが壊れていました</string>
+    <string name="storage_restored_msg">アプリの中の控えから戻しました。一覧を確かめて、「設定」でバックアップを作ってください。</string>
+    <string name="storage_partial_msg">読めないアカウントがあります。読めた物だけを表示しています。バックアップのファイルがあれば、「設定」で読み込んでください。</string>
+    <string name="storage_unreadable_kept_msg">保存したアカウントを読めませんでした。バックアップのファイルがあれば、「設定」で読み込んでください。壊れたデータは、この端末に残してあります。</string>
+    <string name="storage_unreadable_msg">保存したアカウントを読めませんでした。バックアップのファイルがあれば、「設定」で読み込んでください。</string>
+    <string name="error_save_failed">保存できませんでした。何も変わっていません。端末の空き容量を確かめて、もう一度試してください。</string>
 </resources>

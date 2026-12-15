@@ -1,6 +1,7 @@
 package io.github.drawerdev.kurakagi.ui;
 
 import android.app.Activity;
+import android.app.AlertDialog;
 import android.content.Context;
 import android.content.Intent;
 import android.content.pm.PackageManager;
@@ -16,6 +17,7 @@ import android.widget.Toast;
 import io.github.drawerdev.kurakagi.R;
 import io.github.drawerdev.kurakagi.core.TimeSyncManager;
 import io.github.drawerdev.kurakagi.storage.Account;
+import io.github.drawerdev.kurakagi.storage.AccountStore;
 
 import java.util.List;
 
@@ -180,15 +182,44 @@ public class MainActivity extends Activity {
     }
 
     private void loadData() {
-        List<Account> accounts = TokenStorageHelper.loadAccounts(this);
+        AccountStore.Snapshot snapshot = TokenStorageHelper.load(this);
+        List<Account> accounts = snapshot.accounts;
         adapter.setAccounts(accounts);
         if (accounts == null || accounts.size() == 0) {
             lvTokens.setVisibility(View.GONE);
             layoutEmpty.setVisibility(View.VISIBLE);
+            if (snapshot.notice == AccountStore.Notice.UNREADABLE) {
+                tvEmptyTitle.setText(R.string.storage_damaged_title);
+                tvEmptyDesc.setText(snapshot.damagedKept
+                        ? R.string.storage_unreadable_kept_msg : R.string.storage_unreadable_msg);
+            } else {
+                tvEmptyTitle.setText(R.string.empty_accounts_title);
+                tvEmptyDesc.setText(R.string.empty_accounts_desc);
+            }
         } else {
             lvTokens.setVisibility(View.VISIBLE);
             layoutEmpty.setVisibility(View.GONE);
         }
+        showStorageNotice();
+    }
+
+    /** Tells once per run of the app that saved data was damaged (restored, partly lost, or lost). */
+    private void showStorageNotice() {
+        AccountStore.Snapshot notice = TokenStorageHelper.takeNotice();
+        if (notice == null) return;
+        int msg;
+        if (notice.notice == AccountStore.Notice.RESTORED) {
+            msg = R.string.storage_restored_msg;
+        } else if (notice.notice == AccountStore.Notice.PARTIAL) {
+            msg = R.string.storage_partial_msg;
+        } else {
+            msg = notice.damagedKept ? R.string.storage_unreadable_kept_msg : R.string.storage_unreadable_msg;
+        }
+        new AlertDialog.Builder(this)
+                .setTitle(R.string.storage_damaged_title)
+                .setMessage(msg)
+                .setPositiveButton(android.R.string.ok, null)
+                .show();
     }
 
     private void updateHeaderOffset() {
