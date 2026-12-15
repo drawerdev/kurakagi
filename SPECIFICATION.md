@@ -1,6 +1,6 @@
 # Kurakagi 詳細仕様書
 
-**バージョン**: 1.1.1 (`versionCode: 4`)  
+**バージョン**: 1.1.2 (`versionCode: 5`)  
 **パッケージ名**: `io.github.drawerdev.kurakagi`  
 **対応 OS**: Android 2.1 (API 7) 〜 Android 14 (API 34)  
 
@@ -13,7 +13,7 @@
 ### 主要コンセプト
 1. **超広範囲な互換性（API 7 〜 API 34）**:
    - Kotlin や AndroidX などの外部フレームワークを一切使用せず、Pure Java と標準 Android SDK のみで構築。
-   - `d8 --min-api 7` による単一 DEX (`classes.dex`) 変換と `v1 + v2 + v3` 多重署名により、Android 2.1 の Dalvik VM から Android 10〜14 の最新 ART 環境まで同一の APK（約 480 KB）で動作。
+   - `d8 --min-api 7` による単一 DEX (`classes.dex`) 変換と `v1 + v2 + v3` 多重署名により、Android 2.1 の Dalvik VM から Android 10〜14 の最新 ART 環境まで同一の APK（約 490 KB）で動作。
 2. **完全オフライン運用**:
    - トークンの生成・アカウント管理・QRコードの読み取り／生成のすべてを端末ローカルで完結（外部 API コールや CDN 通信は一切なし）。
    - 通信は一切しない（INTERNET の権限なし）。
@@ -149,12 +149,12 @@
 ## 6. ビルド・テスト・実機検証結果
 
 ### 6.1 ビルド (Gradle)
-- Gradle 8.13（Wrapper を同梱）＋ Android Gradle Plugin 8.13.2。`compileSdk 34`・`minSdk 7`・`targetSdk 34`・`versionCode 4`・`versionName 1.1.1`
+- Gradle 8.13（Wrapper を同梱）＋ Android Gradle Plugin 8.13.2。`compileSdk 34`・`minSdk 7`・`targetSdk 34`・`versionCode 5`・`versionName 1.1.2`
 - Java 8 のソース・バイトコードで書き、D8 が `min-api 7` で 1 つの `classes.dex` にする（コードの縮小・難読化はしない）
 - ZXing は Maven Central の `com.google.zxing:core:2.3.0`（1.0.1 まで同梱していた jar と同じ物。SHA-256 で確認）
 - リリース版の署名: v1 (JAR) + v2 + v3。鍵とパスワードは `~/.gradle/gradle.properties` の `KURAKAGI_*` から読み、無ければ署名なしの APK を作る
 - 単体テスト: `gradlew test` が `HandWrittenTests`（JUnit 4）から `CoreTestRunner` と `ComprehensiveVerificationTest` を走らせる
-- **生成物**: `app/build/outputs/apk/release/app-release.apk`（署名後 481,735 バイト（1.1.1））
+- **生成物**: `app/build/outputs/apk/release/app-release.apk`（署名後 約 488 KB（1.1.2））
 
 ### 6.2 自動テスト
 `gradlew test` が `HandWrittenTests`（`CoreTestRunner`・`ComprehensiveVerificationTest` を呼ぶ）・`AccountQrTest`・`OfficialQrTest`・`AccountStoreTest` を走らせる。確かめる内容:

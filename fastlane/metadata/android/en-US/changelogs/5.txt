@@ -1,0 +1,5 @@
+1.1.2
+- Fixed: if the saved accounts were damaged, the list looked empty, and adding one account then erased the rest.
+- The app now keeps a copy of the list on the phone and restores from it. Accounts that can still be read are shown, and data that cannot be read is kept.
+- If saving fails, for example when the phone is full, the app now says so.
+- Please still make an encrypted backup in Settings.
