@@ -522,8 +522,11 @@ public class ScanActivity extends Activity implements SurfaceHolder.Callback, Ca
     private void handleQrResult(String qrText) {
         // otpauth://totp/... を安全にパース（不正QRや別形式QRによるクラッシュを防止）
         Account parsedAccount = null;
+        boolean isHotp = false;
         try {
             parsedAccount = OtpUriParser.parse(qrText);
+        } catch (OtpUriParser.HotpNotSupportedException e) {
+            isHotp = true;
         } catch (Exception e) {
             parsedAccount = null;
         }
@@ -538,11 +541,15 @@ public class ScanActivity extends Activity implements SurfaceHolder.Callback, Ca
                 lastInvalidQrText = qrText;
                 lastInvalidQrTime = now;
 
-                String preview = (qrText == null) ? "" : qrText;
-                if (preview.length() > 40) {
-                    preview = preview.substring(0, 37) + "...";
+                if (isHotp) {
+                    showSingleToast(getString(R.string.toast_hotp_not_supported));
+                } else {
+                    String preview = (qrText == null) ? "" : qrText;
+                    if (preview.length() > 40) {
+                        preview = preview.substring(0, 37) + "...";
+                    }
+                    showSingleToast(getString(R.string.toast_unsupported_qr_format, preview));
                 }
-                showSingleToast(getString(R.string.toast_unsupported_qr_format, preview));
             }
 
             // スキャン継続（キューイングなし）

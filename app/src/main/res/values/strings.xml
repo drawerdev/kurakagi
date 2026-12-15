@@ -50,6 +50,7 @@
     <string name="error_camera_open">Could not open camera device.</string>
     <string name="error_camera_start_format">Failed to start camera: %s</string>
     <string name="toast_unsupported_qr_format">Unsupported QR code:\n%s</string>
+    <string name="toast_hotp_not_supported">Counter-based codes (HOTP) are not supported. Only time-based codes (TOTP) can be added.</string>
     <string name="scan_confirm_account_format">Account: %s</string>
     <string name="scan_confirm_issuer_format">\nIssuer: %s</string>
     <string name="scan_confirm_question">\n\nAdd this account?</string>

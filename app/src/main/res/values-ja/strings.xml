@@ -50,6 +50,7 @@
     <string name="error_camera_open">カメラデバイスを開けませんでした。</string>
     <string name="error_camera_start_format">カメラの起動に失敗しました: %s</string>
     <string name="toast_unsupported_qr_format">未対応のQRコードです:\n%s</string>
+    <string name="toast_hotp_not_supported">回数式（HOTP）のQRコードには対応していません。登録できるのは時刻式（TOTP）だけです。</string>
     <string name="scan_confirm_account_format">アカウント名: %s</string>
     <string name="scan_confirm_issuer_format">\n発行元: %s</string>
     <string name="scan_confirm_question">\n\nこのアカウントを登録しますか？</string>

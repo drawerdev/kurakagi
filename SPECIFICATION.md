@@ -33,7 +33,7 @@
 |---|---|---|
 | `core` | `TotpCore` | RFC 6238 / RFC 4226 準拠の TOTP / HOTP 算出エンジン（64bit 整数対応、ゼロ埋め保証） |
 | `core` | `Base32` | RFC 4648 準拠 Base32 エンコーダー／デコーダー（小文字・スペース・ハイフン自動サニタイズ） |
-| `core` | `OtpUriParser` | `otpauth://totp/...` URI の双方向パーサーおよびシリアライザー |
+| `core` | `OtpUriParser` | `otpauth://totp/...` URI の双方向パーサーおよびシリアライザー（回数式の `otpauth://hotp/...` は受け付けない） |
 | `core` | `TimeSyncManager` | 端末時刻に対する手動秒数オフセットおよび基準時刻計算の管理 |
 | `qr` | `QrEncoder` | ZXing `QRCodeWriter` を用いた ISO/IEC 18004 準拠 QR マトリックス生成エンジン |
 | `qr` | `QrMatrix` | QR モジュールの2次元ビット配列保持および Android 用ピクセル配列変換 |
@@ -128,7 +128,8 @@
   - **単一トースト管理 (`showSingleToast`)**: 新規表示前に既存の Toast を `cancel()` してキューへの蓄積を防止。
   - **デバウンス（クールダウン）**: 同一の不正 QR コードに対しては **2.5秒間** エラー再表示とバイブレーションを抑制。
   - **即時消去**: 画面離脱（`onPause` / `onDestroy`）および正常 TOTP QR 検出時にエラー表示を即座に破棄。
-  - **成功時のみ振動**: 正しい `otpauth://` QR コードを認識した瞬間のみ 80ms バイブレーションを作動。
+  - **回数式（HOTP）の QR**: 登録せず、対応していないことをトーストで知らせてスキャンを続ける。
+  - **成功時のみ振動**: 正しい `otpauth://totp/` QR コードを認識した瞬間のみ 80ms バイブレーションを作動。
 
 ---
 

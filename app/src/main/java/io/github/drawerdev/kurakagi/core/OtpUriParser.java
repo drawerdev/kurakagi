@@ -20,11 +20,21 @@ public final class OtpUriParser {
         // Utility class
     }
 
+    /** Thrown for otpauth://hotp/ URIs: this app only computes time-based (TOTP) codes. */
+    public static final class HotpNotSupportedException extends IllegalArgumentException {
+        private static final long serialVersionUID = 1L;
+
+        HotpNotSupportedException() {
+            super("Counter-based OTP (HOTP) is not supported");
+        }
+    }
+
     /**
      * Parses an otpauth:// URI into an Account object.
      *
      * @param uriString URI string (e.g., otpauth://totp/Example:alice@google.com?secret=JBSWY3DPEHPK3PXP&issuer=Example)
      * @return Account object populated with parsed fields
+     * @throws HotpNotSupportedException if the URI is for a counter-based (HOTP) account
      * @throws IllegalArgumentException if the URI is malformed or missing secret
      */
     public static Account parse(String uriString) {
@@ -56,7 +66,11 @@ public final class OtpUriParser {
             pathAndQuery = trimmed.substring(questionIdx);
         }
 
-        if (!TYPE_TOTP.equals(type) && !TYPE_HOTP.equals(type)) {
+        if (TYPE_HOTP.equals(type)) {
+            // Reading it as TOTP would register an account whose codes never work.
+            throw new HotpNotSupportedException();
+        }
+        if (!TYPE_TOTP.equals(type)) {
             throw new IllegalArgumentException("Unsupported OTP type: " + type);
         }
 
