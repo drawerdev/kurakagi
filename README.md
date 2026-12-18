@@ -56,6 +56,8 @@ On Android 2.x–4.x, download the APK on a PC or another phone, then copy it to
 
 ### Designed for
 
+Runs on Android 2.1, 2.2, 2.3, 3.x, 4.0, 4.1, 4.2, 4.3, 4.4, 5, 6, 7, 8, 9, 10 and later (Eclair, Froyo, Gingerbread, Honeycomb, Ice Cream Sandwich, Jelly Bean, KitKat, Lollipop and later). One APK.
+
 | | |
 |---|---|
 | minSdk | 7 (Android 2.1) |
@@ -189,6 +191,8 @@ Java と Android の標準の部品（View）だけで書いているので、�
 Android 2.x〜4.x では、PC や別のスマホで APK を保存してから、端末へ送ってください。
 
 ### 設計の対象
+
+Android 2.1、2.2、2.3、3.x、4.0、4.1、4.2、4.3、4.4、5、6、7、8、9、10 以降で使えるように作っています（APK は 1 本）。
 
 | | |
 |---|---|
