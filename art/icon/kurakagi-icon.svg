@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- SPDX-License-Identifier: GPL-3.0-or-later -->
+<!-- Kurakagi app icon, master: a storehouse key. 108 x 108 adaptive grid; launchers show the middle 72 x 72. -->
+<svg xmlns="http://www.w3.org/2000/svg" width="108" height="108" viewBox="0 0 108 108">
+  <defs>
+    <linearGradient id="bg" gradientUnits="userSpaceOnUse" x1="18" y1="18" x2="90" y2="90">
+      <stop offset="0" stop-color="#4A78E8"/>
+      <stop offset="1" stop-color="#1B3788"/>
+    </linearGradient>
+    <!-- Soft relief: shade inside the lower right edge, shadow below. Light comes from the top left. -->
+    <filter id="relief" x="-20%" y="-20%" width="140%" height="140%" color-interpolation-filters="sRGB">
+      <feDropShadow in="SourceGraphic" dx="1.3" dy="2.4" stdDeviation="2" flood-color="#0B1B52" flood-opacity=".5" result="body"/>
+      <feGaussianBlur in="SourceAlpha" stdDeviation="1.4" result="blur"/>
+      <feOffset in="blur" dx="-1.3" dy="-1.6" result="lit"/>
+      <feComposite in="SourceAlpha" in2="lit" operator="out" result="edge"/>
+      <feFlood flood-color="#86A0E2" flood-opacity=".85"/>
+      <feComposite in2="edge" operator="in" result="shade"/>
+      <feMerge><feMergeNode in="body"/><feMergeNode in="shade"/></feMerge>
+    </filter>
+  </defs>
+  <rect id="background" width="108" height="108" fill="url(#bg)"/>
+  <g id="foreground" filter="url(#relief)">
+    <g transform="translate(54,54) rotate(45) translate(-57.3,-50.6)" fill="none" stroke="#FFFFFF">
+      <circle cx="54" cy="33.4" r="10.4" stroke-width="8.2"/>
+      <path stroke-width="8" stroke-linejoin="round" stroke-linecap="round" d="M54,46 V75.6 H72.4 V60.2 H66.6"/>
+    </g>
+  </g>
+</svg>
