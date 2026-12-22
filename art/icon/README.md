@@ -16,6 +16,7 @@
 | `app/src/main/res/mipmap-anydpi-v26/ic_launcher.xml` | Android 8.0 and newer: adaptive icon |
 | `app/src/main/res/drawable-nodpi/ic_launcher_foreground.png` | Adaptive icon foreground, 432 x 432 (the relief needs a PNG) |
 | `app/src/main/res/drawable-v26/ic_launcher_background.xml` | Adaptive icon background: the gradient |
+| `app/src/main/res/drawable-v26/ic_launcher_monochrome.xml` | Themed icon layer (Android 13 and newer): the same picture in one colour, without the relief |
 | `old/` | Earlier icons, kept for the record |
 
 ## Changing the icon
