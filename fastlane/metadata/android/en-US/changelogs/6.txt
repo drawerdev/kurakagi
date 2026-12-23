@@ -1,0 +1,4 @@
+1.1.3
+- Fixed: QR codes for counter-based codes (HOTP) could be added, but the codes shown never worked. They are now refused, and the app says why.
+- If you added such an account in an earlier version, it still does not work. Please delete it.
+- New app icon. On Android 13 and later it can follow the system theme.

@@ -2,7 +2,7 @@ Kurakagi is an offline two-factor authentication (TOTP) app for old Android phon
 
 <b>What it does</b>
 <ul>
-<li>Shows three codes at once (previous, current and next 30 seconds), so a phone whose clock is a little off still works. The clock can also be corrected by hand.</li>
+<li>Shows the current code. Tap "3-Slot" to also see the previous and next ones (30 seconds before and after), so a phone whose clock is a little off still works. The clock can also be corrected by hand.</li>
 <li>Adds accounts by scanning a QR code or by typing the secret. Shows an account's secret or QR code again so you can copy it to another device. Those screens block screenshots.</li>
 <li>Exports all accounts to one file, always encrypted with your password (PBKDF2-HMAC-SHA256, AES-256-CBC, HMAC-SHA256 to detect tampering).</li>
 <li>English and Japanese.</li>

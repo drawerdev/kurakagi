@@ -41,8 +41,8 @@ It turns an old phone into a dedicated, offline device for your one-time codes.
 It is written in plain Java with the standard Android View toolkit, so it runs on very old devices.
 
 - No ads, no tracking. No network use at all (no INTERNET permission). Your keys are never sent.
-- Shows three codes at once (previous, current, next 30 seconds), so a phone whose clock is a little off still works. If the clock is off, set the offset by hand in Settings (±1 s / ±10 s).
-- Add accounts by scanning a QR code or by typing the secret. Show an account's secret or its QR code again to copy it to another device.
+- Shows the current code. Tap "3-Slot" to also see the previous and next ones (30 seconds before and after), so a phone whose clock is a little off still works. If the clock is off, set the offset by hand in Settings (±1 s / ±10 s).
+- Add accounts by scanning a QR code or by typing the secret. Only time-based codes (TOTP) are supported, not counter-based ones (HOTP). Show an account's secret or its QR code again to copy it to another device.
 - Encrypted backup of all accounts to one file (always password-protected).
 - English and Japanese.
 
@@ -99,6 +99,7 @@ Old phones no longer get security updates. Kurakagi is meant to be used as a ded
 | Sony Xperia Z5 Compact (SO-02H) | 7.0 | real phone | Launch, scanning a QR code | 2026-11 |
 | Sony Xperia X Compact (SO-02J) | 8.0 | real phone | Launch | 2026-11 |
 | Sony Xperia XZ2 Premium (SOV38) | 10 | real phone | Installing, and that the app process starts. The screens were not checked. | 2026-11 |
+| Google Pixel 6 | 17 | real phone | Scanning a QR code, codes match, accounts are kept when updating from 1.1.2 to 1.1.3, a counter-based (HOTP) QR code is refused, the About screen | 2026-12 |
 | Emulator | 2.3.7 | emulator | Launch, adding by hand, codes, showing the QR, encrypted backup to the SD card and restore, a wrong password is refused, the scan screen opens | 2026-11 |
 
 Not checked on a real phone yet: encrypted backup and restore on Android 2.x, including how long encryption takes. Android 3.x has not been checked at all.
@@ -177,8 +178,8 @@ Kurakagi は、Android 2.1 から動く、オフラインの 2 段階認証（TO
 Java と Android の標準の部品（View）だけで書いているので、とても古い端末でも動きます。
 
 - 広告・追跡なし。通信しません（INTERNET の権限なし）。鍵は送りません。
-- 3 つのコード（30 秒前・今・30 秒後）を同時に出すので、時計が少しずれた端末でも使えます。時刻がずれたら、設定の手の補正で直します（±1 秒・±10 秒）。
-- QR コードの読み取りか、シークレットの手入力でアカウントを足せます。登録したアカウントのシークレットや QR コードを出して、別の端末へ写せます。
+- ふだんは今のコードを出します。「3連コード」を押すと 30 秒前と 30 秒後のコードも並ぶので、時計が少しずれた端末でも使えます。時刻がずれたら、設定の手の補正で直します（±1 秒・±10 秒）。
+- QR コードの読み取りか、シークレットの手入力でアカウントを足せます。対応するのは時刻式（TOTP）だけで、回数式（HOTP）には対応していません。登録したアカウントのシークレットや QR コードを出して、別の端末へ写せます。
 - 全部のアカウントを 1 つのファイルに暗号化して書き出せます（必ずパスワードで守ります）。
 - 英語と日本語。
 
@@ -235,6 +236,7 @@ Android 2.1、2.2、2.3、3.x、4.0、4.1、4.2、4.3、4.4、5、6、7、8、9�
 | Sony Xperia Z5 Compact（SO-02H） | 7.0 | 実機 | 起動、QR の読み取り | 2026-11 |
 | Sony Xperia X Compact（SO-02J） | 8.0 | 実機 | 起動 | 2026-11 |
 | Sony Xperia XZ2 Premium（SOV38） | 10 | 実機 | インストールと、アプリのプロセスが起動すること。画面は確かめていない | 2026-11 |
+| Google Pixel 6 | 17 | 実機 | QR の読み取り、コードが合うこと、1.1.2 から 1.1.3 への上書きのあともアカウントが残ること、回数式（HOTP）の QR を断ること、「情報」の画面 | 2026-12 |
 | エミュレーター | 2.3.7 | エミュレーター | 起動、手入力での登録、コード、QR の表示、SD カードへの暗号化バックアップと読み込み、違うパスワードを断ること、読み取りの画面が開くこと | 2026-11 |
 
 実機ではまだ確かめていないもの: Android 2.x での暗号化バックアップの書き出しと読み込み（暗号化にかかる時間を含む）。Android 3.x は、まったく確かめていません。
